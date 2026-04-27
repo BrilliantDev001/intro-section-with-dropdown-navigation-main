@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Frontend Mentor | Intro section with dropdown navigation</title>
+</head>
+<body>
+<div class="container">
+  <header>
+
+    <div class="mobile">
+        <section>
+          <img src="images/icon-close-menu.svg" alt="" id="close">
+          
+  
+            <div class="dropdown">
+            <a class="dropdown-btn">
+              Features 
+              <img src="images/icon-arrow-down.svg" class="arrow">
+            </a>
+
+            <aside class="dropdown-menu">
+              <li><img src="images/icon-todo.svg" style="margin-right: 5px;"> Todo List</li>
+              <li><img src="images/icon-calendar.svg" style="margin-right: 5px;"> Calendar</li>
+              <li><img src="images/icon-reminders.svg" style="margin-right: 5px;"> Reminders</li>
+              <li><img src="images/icon-planning.svg" style="margin-right: 5px;"> Planning</li>
+            </aside>
+          </div>
+
+          <div class="dropdown">
+            <a class="dropdown-btn">
+              Company 
+              <img src="images/icon-arrow-down.svg" class="arrow">
+            </a>
+
+            <aside class="dropdown-menu">
+              <li>History</li>
+              <li>Our Team</li>
+              <li>Blog</li>
+            </aside>
+          </div>
+                <a href="">Careers</a>
+                <a href="">About</a>
+                <div id="login">
+                  <a href="#">Login</a>
+                  <button>Register</button>
+                </div>
+                  </section>
+                </div>
+              <div id="flex-1">
+                <div>
+                  <img src="images/logo.svg" alt="">
+                </div>
+                <div id="display">
+                  <img src="images/icon-menu.svg" alt="" id="hambuger">
+                  
+                </div>
+                <div>
+                  <nav id="flex-4">
+                  <div class="dropdown">
+            <a href="#" class="toggle">Features
+              <img src="images/icon-arrow-down.svg" class="arrow" style="margin-left: 1px;">
+            </a>
+
+            <aside class="menu" style="margin-left: -5em;">
+              <li><img src="images/icon-todo.svg"> Todo List</li>
+              <li><img src="images/icon-calendar.svg"> Calendar</li>
+              <li><img src="images/icon-reminders.svg"> Reminders</li>
+              <li><img src="images/icon-planning.svg"> Planning</li>
+            </aside>
+          </div>
+
+          <div class="dropdown">
+            <a href="#" class="toggle">Company
+              <img src="images/icon-arrow-down.svg" class="arrow" style="margin-left: 1px;">
+            </a>
+
+            <aside class="menu">
+              <li>History</li>
+              <li>Our Team</li>
+              <li>Blog</li>
+            </aside>
+          </div>
+          <div>
+            <a href="" style="text-decoration: none;">Careers</a>
+          </div>
+          <div>
+            <a href="">About</a>
+          </div>
+          
+        </nav>
+       
+      </div>
+      <div id="sign">
+        <a href="#">Login</a>
+        <button>Register</button>
+      </div>
+    
+    </header>
+    <main>
+    <section id="flex-2">
+      <div>
+        <nav>
+          <h1>Make <br>remote work</h1>
+          <p>Get your team in sync, no matter your location. Streamline processes, 
+          create team rituals, and watch productivity soar.
+          </p>
+          <button>Learn more</button>
+          <div id="flex-3">
+            <img src="images/client-databiz.svg" alt="">
+            <img src="images/client-audiophile.svg" alt="">
+            <img src="images/client-meet.svg" alt="">
+            <img src="images/client-maker.svg" alt="">
+          </div>
+        </nav>
+      </div>
+      <div id="none">
+        <img src="images/image-hero-desktop.png" alt="">
+        
+      </div>
+      <div id="display-2">
+        <img src="images/image-hero-mobile.png" alt="">
+      </div>
+    </section>
+  </main>
+</div>
+ 
+</body>
+<script>
+
+document.querySelectorAll('.toggle').forEach(toggle => {
+  toggle.addEventListener('click', e => {
+    e.preventDefault();
+
+    const menu = toggle.nextElementSibling;
+    const arrow = toggle.querySelector('.arrow');
+
+    menu.classList.toggle('show');
+    arrow.classList.toggle('rotate');
+  });
+});
+
+
+
+   const hamBurger = document.querySelector("#hamburger");
+const mobile = document.querySelector(".mobile");
+
+hamBurger.onclick = function(){
+  if(mobile.style.display === "none"){
+    mobile.style.display = "flex";
+  }else{
+    mobile.style.display = "none";
+  }
+}
+const closeBtn = document.querySelector("#close");
+const mobile2 = document.querySelector(".mobile");
+
+closeBtn.addEventListener("click", () => {
+    mobile2.style.display = "none";  
+});
+
+
+const dropdowns = document.querySelectorAll('.dropdown');
+
+dropdowns.forEach(dropdown => {
+  const btn = dropdown.querySelector('.dropdown-btn');
+ 
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation(); 
+    dropdown.classList.toggle('open');
+  });
+});
+
+document.addEventListener('click', () => {
+  dropdowns.forEach(d => d.classList.remove('open'));
+});
+
+</script>
+</html>
